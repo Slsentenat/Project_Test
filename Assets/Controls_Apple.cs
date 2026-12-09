@@ -14,6 +14,7 @@ public class Controls_Apple : MonoBehaviour
     {
         float vertical;
         float horizontal;
+      
 
 
         vertical = Input.GetAxis("Vertical");
@@ -21,15 +22,20 @@ public class Controls_Apple : MonoBehaviour
     
         
         if (vertical > 0) //player pressed up 
-        { Apple_Control.SetInteger("Direction", 0); }
+        { Apple_Control.SetInteger("Direction", 0);
+            Apple_Direction.lastdirection = 0;
+         }
         if (vertical < 0) //player pressed down or no vertical input
-        { Apple_Control.SetInteger("Direction", 1); }
+        { Apple_Control.SetInteger("Direction", 1);
+            Apple_Direction.lastdirection = 1;
+        }
 
         if (horizontal > 0)
         { Apple_Control.SetInteger("Direction", 3); }
         if (horizontal < 0)
         { Apple_Control.SetInteger("Direction", 2); }
 
+        if ((horizontal == 0)&& (vertical == 0)) { Apple_Control.SetInteger("Direction", Apple_Direction.lastdirection + 10); }
         
  
     }
