@@ -31,9 +31,13 @@ public class Controls_Apple : MonoBehaviour
         }
 
         if (horizontal > 0)
-        { Apple_Control.SetInteger("Direction", 3); }
+        { Apple_Control.SetInteger("Direction", 3);
+            Apple_Direction.lastdirection = 3;
+        }
         if (horizontal < 0)
-        { Apple_Control.SetInteger("Direction", 2); }
+        { Apple_Control.SetInteger("Direction", 2);
+            Apple_Direction.lastdirection = 2;
+        }
 
         if ((horizontal == 0)&& (vertical == 0)) { Apple_Control.SetInteger("Direction", Apple_Direction.lastdirection + 10); }
         
